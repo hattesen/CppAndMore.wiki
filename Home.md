@@ -1,4 +1,4 @@
 # Welcome to the CppAndMore wiki!
 
-* [C++ improved enum]
+* [C++ improved enum](Cpp Improved Enum)
 
