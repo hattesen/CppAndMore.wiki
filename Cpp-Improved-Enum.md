@@ -37,42 +37,47 @@ enum class BinaryOperator {Add, Subtract, Multiply, Divide};
 // C++Ng proposed
 enum class BinaryOperator {Add, Subtract, Multiply, Divide};
 
-std::cout << BinaryOperator::Multiply << " and " << BinaryOperator("Divide") << endl;
+BinaryOperator divOp = BinaryOperator.from("Divide"); // questionable implementation: no access to constructor, return static member
+
+std::cout << std::string(BinaryOperator::Multiply) << " and " << std::string(divOp) << endl;
 // Multiply and Divide
 ```
 
 ## Optional Constructor and Members
 
 ```C++
-// C++20 ...
-enum class BinaryOperators {
-  Add,
-  Subtract,
-  Multiply,
-  Divide};
-```
-
-```C++
 // C++Ng proposed
+<template T>
 class BinaryOperator {
   enum { // enum class syntax needs to be adjusted to allow general class operations to be applied
-    Add("+"),
-    Subtract("-"),
-    Multiply("*"),
-    Divide("/")
+    Add("+") {
+      template <class T>
+      T operator(const T lh, const T rh) const {return lh + rh;}
+    },
+    Subtract("-") {
+      template <class T>
+      T operator(const T lh, const T rh) const {return lh - rh;}
+    },
+    Multiply("*") {
+      template <class T>
+      T operator(const T lh, const T rh) const {return lh * rh;}
+    },
+    Divide("/") {
+      template <class T>
+      T operator(const T lh, const T rh) const {return lh / rh;}
+    }
   }
 
 private:
   // Only privately constructable
-  BinaryOperators(const std:string& rep): rep{rep} {}
-  const string& rep;
+  BinaryOperator(const std:string& rep): rep{rep} {}
+  const string rep;
 
 public:
   template <class T>
   std::ostream& operator << (ostream os&, const BinaryOperator bo);
 
   template <class T>
-  // FIXME implement operator() for each enum value
   virtual T operator() (const T lh, const T rh) = 0;
 };
 
