@@ -64,15 +64,16 @@ class BinaryOperator {
 
 private:
   // Only privately constructable
-  BinaryOperators(std:string& rep): rep{rep} {}
+  BinaryOperators(const std:string& rep): rep{rep} {}
   const string& rep;
 
 public:
   template <class T>
-  std::ostream& operator << (ostream os&, BinaryOperator bo);
+  std::ostream& operator << (ostream os&, const BinaryOperator bo);
 
   template <class T>
-  virtual T operator() (T lh, T rh) = 0; // FIXME implement operator() for each enum value
+  // FIXME implement operator() for each enum value
+  virtual T operator() (const T lh, const T rh) = 0;
 };
 
 std::ostream& operator << (ostream os&, BinaryOperator bo) {
