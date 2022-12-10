@@ -1,17 +1,18 @@
+# WORK IN PROGRESS
+
 # Feature overview
 
 * [Built-in Iterator Support](Built-in-Iterator-Support)
 * [Built-in to/from string](Built-in-tofrom-string)
-  ´EnumClass.to_string()´ and ´ÉnumClass:value value(const char* name) const´ using enum identifiers
+  `EnumClass.to_string()` and `ÉnumClass:value value(const char* name) const` using enum identifiers
 * [Optional Constructor and Members](#Optional-constructor-and-Members)
   Allows custom member variables and/or methods to be added to enum values.
-* [Optional member functions
 
 Note: adding enum value constructor and/or members removes the "classic enum" representation via ineger values and the ability to assign integers directly to the enum value.
 
 ## Built-in Iterator Support
 
-´´´C++
+```C++
 // C++Ng proposed
 enum class BinaryOperator {Add, Subtract, Multiply, Divide}; // FIXME: need new sytax to destinguish from "classic" enums
 
@@ -22,16 +23,17 @@ for (auto& op : BinaryOperator) {
   std::cout << op;
 }
 // Add, Subtract, Multiply, Divide
+
 ```
 
 ## Built-in to/from string
 
-´´´C++
+```C++
 // C++20 ...
 enum class BinaryOperator {Add, Subtract, Multiply, Divide};
-´´´
+```
 
-´´´C++
+```C++
 // C++Ng proposed
 enum class BinaryOperator {Add, Subtract, Multiply, Divide};
 
@@ -41,16 +43,16 @@ std::cout << BinaryOperator::Multiply << " and " << BinaryOperator("Divide") << 
 
 ## Optional Constructor and Members
 
-´´´C++
+```C++
 // C++20 ...
 enum class BinaryOperators {
   Add,
   Subtract,
   Multiply,
   Divide};
-´´´
+```
 
-´´´C++
+```C++
 // C++Ng proposed
 class BinaryOperator {
   enum { // enum class syntax needs to be adjusted to allow general class operations to be applied
@@ -87,4 +89,4 @@ int main() {
   std::cout << lh << multiply << rh << " = " << multiply(2, 3) << endl;
   // 2*3 = 6 
 }
-´´´
+```
